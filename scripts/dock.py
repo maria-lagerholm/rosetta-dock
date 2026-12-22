@@ -4,11 +4,9 @@ import sys
 
 import pyrosetta
 from pyrosetta.rosetta.core.chemical import ChemicalManager
-from pyrosetta.rosetta.core.id import AtomID
+from pyrosetta.rosetta.basic.options import set_file_option
 from pyrosetta.rosetta.core.pose import DockingPartners
 from pyrosetta.rosetta.core.scoring import ScoreType
-from pyrosetta.rosetta.core.scoring.constraints import AmbiguousConstraint, AtomPairConstraint
-from pyrosetta.rosetta.core.scoring.func import FlatHarmonicFunc
 from pyrosetta.rosetta.protocols.analysis import InterfaceAnalyzerMover
 from pyrosetta.rosetta.protocols.docking import DockingProtocol, DockingPrepackProtocol
 from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
@@ -59,26 +57,30 @@ def numbers(path):
     return [int(x) for x in open(path).read().split()]
 
 
-def add_constraints(pose):
-    """One ambiguous constraint per DefA residue, over the trusted PtkA surface."""
+def write_constraints(pose, path):
+    """One ambiguous block per DefA residue, over the trusted PtkA surface.
+
+    The file numbers residues by their place in the pose, so pdb2pose does the
+    translation here and a number that is not in the structure stops the run.
+    """
     active = numbers("input/defa_active.txt")
     passive = numbers("input/ptka_passive.txt")
+    lines = []
     for residue in active:
         here = pose.pdb_info().pdb2pose("B", residue)
         if here == 0:
             sys.exit("DefA residue " + str(residue) + " is not in the pose")
-        bag = AmbiguousConstraint()
-        members = 0
+        block = ["AmbiguousConstraint"]
         for other in passive:
             there = pose.pdb_info().pdb2pose("A", other)
             if there == 0:
                 continue
-            one = AtomID(pose.residue(here).atom_index("CA"), here)
-            two = AtomID(pose.residue(there).atom_index("CA"), there)
-            bag.add_individual_constraint(AtomPairConstraint(one, two, FlatHarmonicFunc(0.0, 1.0, REACH)))
-            members = members + 1
-        pose.add_constraint(bag)
-        print("DefA", residue, "constrained to", members, "PtkA residues", flush=True)
+            block.append("AtomPair CA " + str(here) + " CA " + str(there) +
+                         " FLAT_HARMONIC 0.0 1.0 " + str(REACH))
+        block.append("END_AmbiguousConstraint")
+        print("DefA", residue, "constrained to", len(block) - 2, "PtkA residues", flush=True)
+        lines.extend(block)
+    open(path, "w").write("\n".join(lines) + "\n")
 
 
 start = pyrosetta.pose_from_pdb("input/complex.pdb")
@@ -86,6 +88,11 @@ print("pose", start.total_residue(), "residues", flush=True)
 
 if os.path.exists("input/protonation.tsv"):
     set_protonation(start, "input/protonation.tsv")
+
+CST = "input/site.cst"
+write_constraints(start, CST)
+set_file_option("constraints:cst_file", CST)
+set_file_option("constraints:cst_fa_file", CST)
 
 prepack = DockingPrepackProtocol()
 prepack.set_partners(PARTNERS)
@@ -101,7 +108,6 @@ rows = []
 
 for i in range(DECOYS):
     pose = start.clone()
-    add_constraints(pose)
 
     docking = DockingProtocol()
     docking.set_partners(PARTNERS)
