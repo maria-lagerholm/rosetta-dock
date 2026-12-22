@@ -8,4 +8,6 @@ Set three Colab secrets before you run it: CLUSTER_USER, ACCOUNT, ROOT. They are
 
 The run lives in $ROOT/rosetta on the cluster, so it never touches the HADDOCK3 run in $ROOT/docking or the molecular dynamics runs in $ROOT/CHARMM36m. It reads the prepared PtkA file from $ROOT/docking/ptka and the DefA shape from $ROOT/CHARMM36m/pooled_ocs90.
 
-Three differences from the HADDOCK3 run, each marked in the notebook. ADP and the magnesium are dropped, because Rosetta holds no parameter file for ADP. Residue 90 is plain CYS, not CYM, so its negative charge is lost. The cofactor restraints are gone, because Rosetta moves the chains as rigid bodies and holds chain A together by construction.
+Residue 90 of DefA is oxidised cysteine and is the reason for using Rosetta. HADDOCK3 has no type for it and the HADDOCK run replaced it with CYM, dropping the three sulfonic oxygens. Step 6 asks the installed Rosetta database which oxidised form it knows, and Step 7 writes the residue under that name with its oxygens kept.
+
+Two further differences from the HADDOCK3 run. ADP and the magnesium are dropped unless Step 6 says Rosetta knows ADP. The cofactor restraints are gone, because Rosetta moves the chains as rigid bodies and holds chain A together by construction.
