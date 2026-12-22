@@ -130,6 +130,30 @@ pose read as plain CYS.
 Pilot 7163062 is withdrawn with run 1. Its decoys passed a filter scored with
 the out of range read.
 
+## Sensitivity control, ASP against CYS
+
+Two matched pilots, same inputs, same script, 8 tasks of 10 attempts each,
+differing only in the `AA` line of the centroid file. Jobs 7164329 and 7164330.
+
+| | `AA ASP` | `AA CYS` |
+| --- | ---: | ---: |
+| kept of 80 attempts | 42 | 34 |
+| poses with a broken peptide bond | 0 | 0 |
+| best interface dG, REU | -12.33 | -12.03 |
+| median interface dG, REU | -3.67 | -3.33 |
+| tail 156 to 160 on basic patch 189/192/199/217/221 | 1 | 5 |
+| tail 156 to 160 on activation loop 87 to 96 | 2 | 3 |
+
+The concern was that ASP would bias docking toward basic surfaces. It did not
+in this test. ASP gave fewer basic patch contacts than CYS, 1 against 5, which
+is the opposite direction. With 42 and 34 poses those counts carry no weight
+either way, so the honest reading is that the control does not show a bias,
+not that it rules one out. Best and median interface dG agree to within 0.4
+REU, and the keep rate differs by 8 decoys of 80.
+
+ASP is kept, on the chemistry rather than on these counts. A repeat at
+production size would settle the contact question if it matters later.
+
 ## Not addressed
 
 HSP132 falls back to `HIS_D` and loses its +1 charge. `-pH_mode` is what makes
