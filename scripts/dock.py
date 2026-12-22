@@ -3,79 +3,119 @@ import os
 import sys
 
 import pyrosetta
-from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
-from pyrosetta.rosetta.protocols.docking import DockingProtocol, DockingPrepackProtocol
-from pyrosetta.rosetta.protocols.constraint_movers import ConstraintSetMover
+from pyrosetta.rosetta.core.chemical import ChemicalManager
+from pyrosetta.rosetta.core.id import AtomID
+from pyrosetta.rosetta.core.pose import DockingPartners
+from pyrosetta.rosetta.core.scoring import ScoreType
+from pyrosetta.rosetta.core.scoring.constraints import AmbiguousConstraint, AtomPairConstraint
+from pyrosetta.rosetta.core.scoring.func import FlatHarmonicFunc
 from pyrosetta.rosetta.protocols.analysis import InterfaceAnalyzerMover
+from pyrosetta.rosetta.protocols.docking import DockingProtocol, DockingPrepackProtocol
+from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
 
 TAG = sys.argv[1]
 DECOYS = int(sys.argv[2])
+REACH = 11.0
 
-flags = "-ex1 -ex2aro -mute core.io basic -constraints:cst_file input/site.cst"
-flags = flags + " -constraints:cst_fa_file input/site.cst -out:level 200"
+flags = "-ex1 -ex2aro -mute core.io basic -out:level 200"
 flags = flags + " -no_optH true -keep_input_protonation_state -pH_mode"
+flags = flags + " -docking:randomize1 -docking:randomize2"
 
 params = sorted(glob.glob("input/*.params"))
 if params:
     flags = flags + " -extra_res_fa " + " ".join(params)
-    print("extra residue types:", params, flush=True)
 
 pyrosetta.init(flags)
+print("extra residue types:", params, flush=True)
 
-start = pyrosetta.pose_from_pdb("input/complex.pdb")
+TYPES = ChemicalManager.get_instance().residue_type_set("fa_standard")
+PARTNERS = DockingPartners.docking_partners_from_string("A_B")
 
 
 def set_protonation(pose, path):
-    if not os.path.exists(path):
-        return
+    """Put back the residue forms the molecular dynamics settled."""
     for line in open(path):
         line = line.split()
         if not line:
             continue
         number, chain, wanted = int(line[0]), line[1], line[2]
+        if not TYPES.has_name(wanted):
+            sys.exit("Rosetta has no type " + wanted + " for residue " + str(number) +
+                     ". Build it with Step 6b and put the params file in input/.")
         index = pose.pdb_info().pdb2pose(chain, number)
         if index == 0:
-            print("not in the pose:", number, chain, wanted, flush=True)
-            continue
+            sys.exit("residue " + str(number) + chain + " is not in the pose")
         if pose.residue(index).name() == wanted:
             continue
-        mutate = MutateResidue(index, wanted)
+        mutate = MutateResidue()
+        mutate.set_target(index)
+        mutate.set_res_name(wanted)
         mutate.set_preserve_atom_coords(True)
         mutate.apply(pose)
         print("set", number, chain, "to", pose.residue(index).name(), flush=True)
 
 
-set_protonation(start, "input/protonation.tsv")
+def numbers(path):
+    return [int(x) for x in open(path).read().split()]
+
+
+def add_constraints(pose):
+    """One ambiguous constraint per DefA residue, over the trusted PtkA surface."""
+    active = numbers("input/defa_active.txt")
+    passive = numbers("input/ptka_passive.txt")
+    for residue in active:
+        here = pose.pdb_info().pdb2pose("B", residue)
+        if here == 0:
+            sys.exit("DefA residue " + str(residue) + " is not in the pose")
+        bag = AmbiguousConstraint()
+        members = 0
+        for other in passive:
+            there = pose.pdb_info().pdb2pose("A", other)
+            if there == 0:
+                continue
+            one = AtomID(pose.residue(here).atom_index("CA"), here)
+            two = AtomID(pose.residue(there).atom_index("CA"), there)
+            bag.add_individual_constraint(AtomPairConstraint(one, two, FlatHarmonicFunc(0.0, 1.0, REACH)))
+            members = members + 1
+        pose.add_constraint(bag)
+        print("DefA", residue, "constrained to", members, "PtkA residues", flush=True)
+
+
+start = pyrosetta.pose_from_pdb("input/complex.pdb")
+print("pose", start.total_residue(), "residues", flush=True)
+
+if os.path.exists("input/protonation.tsv"):
+    set_protonation(start, "input/protonation.tsv")
 
 prepack = DockingPrepackProtocol()
-prepack.set_partners("A_B")
+prepack.set_partners(PARTNERS)
 prepack.apply(start)
-
-constraints = ConstraintSetMover()
-constraints.constraint_file("input/site.cst")
 
 analyzer = InterfaceAnalyzerMover(1)
 analyzer.set_pack_separated(True)
 
 score = pyrosetta.create_score_function("ref2015")
-score.set_weight(pyrosetta.rosetta.core.scoring.ScoreType.atom_pair_constraint, 1.0)
+score.set_weight(ScoreType.atom_pair_constraint, 1.0)
+
 rows = []
 
 for i in range(DECOYS):
     pose = start.clone()
-    constraints.apply(pose)
+    add_constraints(pose)
+
     docking = DockingProtocol()
-    docking.set_partners("A_B")
-    docking.set_lowres_inner_cycles(50)
-    docking.set_randomize1(True)
-    docking.set_randomize2(True)
+    docking.set_partners(PARTNERS)
+    docking.set_inner_cycles(50)
+    docking.set_use_constraints(True)
+    docking.set_cst_weight(1.0)
     docking.apply(pose)
 
     analyzer.apply(pose)
     name = "poses/" + TAG + "_" + str(i) + ".pdb"
     pose.dump_pdb(name)
+
     total = score(pose)
-    cst = pose.energies().total_energies()[pyrosetta.rosetta.core.scoring.ScoreType.atom_pair_constraint]
+    cst = pose.energies().total_energies()[ScoreType.atom_pair_constraint]
     rows.append([name, total, analyzer.get_interface_dG(), analyzer.get_interface_delta_sasa(), cst])
     print(name, "done, constraint energy", round(cst, 2), flush=True)
 
