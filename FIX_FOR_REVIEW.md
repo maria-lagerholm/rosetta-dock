@@ -51,7 +51,13 @@ carries zero LJ radius and the residue is `AA UNK`, so it acts only as
 
 `scripts/dock.py`, splits `input/*_cen.params` off and passes them with
 `-extra_res_cen`, and reads `get_last_move_status()` against `MS_SUCCESS`
-alongside `pose.is_fullatom()`.
+alongside `pose.is_fullatom()`. It now exits with a message when a full atom
+params file has no `_cen` partner, instead of carrying on without one. The
+first version of this fix left that path silent, so a clean notebook run would
+have rebuilt the original defect.
+
+Notebook Step 6d, new, builds `OCS_cen.params` on the cluster. Step 6e copies
+both files into `input/`, where it copied only `OCS.params` before.
 
 ## Evidence it works
 

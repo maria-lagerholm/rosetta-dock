@@ -35,11 +35,19 @@ flags = flags + " -docking:randomize1 -docking:randomize2"
 # A residue type has to exist in both sets. Without the centroid file the
 # low resolution stage falls back to a generic pdb_OCS with no polymer
 # connections, which breaks the peptide bonds either side of residue 90.
+# Every full atom type must have a centroid partner, or the run silently
+# rebuilds the defect this check exists to stop.
 centroid = sorted(glob.glob("input/*_cen.params"))
 full = [p for p in sorted(glob.glob("input/*.params")) if p not in centroid]
+for path in full:
+    partner = path[:-len(".params")] + "_cen.params"
+    if partner not in centroid:
+        sys.exit("no centroid type for " + path + ". Rosetta would substitute a "
+                 "generic type without polymer connections during the low "
+                 "resolution stage and break the backbone. Build " + partner +
+                 " with Step 6d and put it in input/.")
 if full:
     flags = flags + " -extra_res_fa " + " ".join(full)
-if centroid:
     flags = flags + " -extra_res_cen " + " ".join(centroid)
 
 pyrosetta.init(flags)
