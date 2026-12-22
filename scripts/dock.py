@@ -1,7 +1,9 @@
 import glob
+import os
 import sys
 
 import pyrosetta
+from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
 from pyrosetta.rosetta.protocols.docking import DockingProtocol, DockingPrepackProtocol
 from pyrosetta.rosetta.protocols.constraint_movers import ConstraintSetMover
 from pyrosetta.rosetta.protocols.analysis import InterfaceAnalyzerMover
@@ -11,6 +13,7 @@ DECOYS = int(sys.argv[2])
 
 flags = "-ex1 -ex2aro -mute core.io basic -constraints:cst_file input/site.cst"
 flags = flags + " -constraints:cst_fa_file input/site.cst -out:level 200"
+flags = flags + " -no_optH true -keep_input_protonation_state -pH_mode"
 
 params = sorted(glob.glob("input/*.params"))
 if params:
@@ -20,6 +23,29 @@ if params:
 pyrosetta.init(flags)
 
 start = pyrosetta.pose_from_pdb("input/complex.pdb")
+
+
+def set_protonation(pose, path):
+    if not os.path.exists(path):
+        return
+    for line in open(path):
+        line = line.split()
+        if not line:
+            continue
+        number, chain, wanted = int(line[0]), line[1], line[2]
+        index = pose.pdb_info().pdb2pose(chain, number)
+        if index == 0:
+            print("not in the pose:", number, chain, wanted, flush=True)
+            continue
+        if pose.residue(index).name() == wanted:
+            continue
+        mutate = MutateResidue(index, wanted)
+        mutate.set_preserve_atom_coords(True)
+        mutate.apply(pose)
+        print("set", number, chain, "to", pose.residue(index).name(), flush=True)
+
+
+set_protonation(start, "input/protonation.tsv")
 
 prepack = DockingPrepackProtocol()
 prepack.set_partners("A_B")
