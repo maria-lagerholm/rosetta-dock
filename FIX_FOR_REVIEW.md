@@ -80,13 +80,43 @@ about -590 REU, which is the repulsion the broken residue was adding.
 Best pilot decoy `1_9.pdb`, interface dG -14.16 REU, buried SASA 1650.8 A^2,
 constraint energy 0.0.
 
-## Open: AA UNK in the centroid file
+## Fixed: AA UNK read past the end of the docking tables
 
-Measured, not read from source. Residue 90 in centroid mode with the shipped
-file, against the same pose with residue 90 read as plain CYS, and against the
-same file with `AA ASP` substituted.
+Verified against
+[protocols/scoring/InterchainPotential.cc](https://github.com/RosettaCommons/rosetta/blob/main/source/src/protocols/scoring/InterchainPotential.cc).
+Both tables are sized to the twenty canonical amino acids,
+`core::Size const max_aa( 20 ); // just the standard aa's for now`, and then
+indexed directly as `interchain_env_log_( rsd.aa(), env )` and
+`interchain_pair_log_( rsd1.aa(), rsd2.aa() )`. Neither read is bounds checked.
+The only guard on either path is `rsd.is_protein()`, which OCS passes.
 
-| Term on residue 90 | `AA UNK` as shipped | `AA ASP` | CYS control |
+`aa_unk` is index 100 against `num_canonical_aas` of 20, confirmed at runtime.
+So the shipped centroid type read 80 past the end of the env array on every
+residue 90 evaluation, and out of range in the pair array for every partner.
+This is undefined behaviour, not an approximation. The `interchain_pair` value
+of 1.750 reported earlier, matching neither ASP nor CYS, was a garbage read.
+
+It affected the low resolution stage, which decides which decoys survive the
+filter, so it affected which poses exist at all, in run 1 and in pilot 7163062.
+
+`params/OCS_cen.params` now declares `AA ASP`. ASP is the nearest of the
+twenty, a charged group of about the same size, the same reason the full atom
+file gives the three oxygens the carboxylate types `OOC` and `OC`. That is an
+approximation and it is documented as one in notebook Step 6d.
+
+The full atom file keeps `AA UNK`. That is safe there because `BACKBONE_AA CYS`
+and `ROTAMER_AA CYS` redirect the lookups keyed by amino acid.
+
+`scripts/dock.py` now switches the starting pose to centroid once before
+docking and exits if any residue is `is_protein()` with `aa()` above
+`num_canonical_aas`. Tested by restoring `AA UNK`, which stops the run with
+`residue OCS at 327 is protein with aa() 100, outside the 20 the docking
+tables hold`.
+
+Measured for residue 90 in centroid mode, before and after, against the same
+pose read as plain CYS.
+
+| Term on residue 90 | `AA UNK`, out of range | `AA ASP`, as shipped now | CYS control |
 | --- | ---: | ---: | ---: |
 | `interchain_env` | 0.000 | 0.287 | |
 | `interchain_pair` | 1.750 | -0.480 | |
@@ -97,15 +127,8 @@ same file with `AA ASP` substituted.
 | `cbeta` | 0.000 | 0.610 | |
 | `score3` residue total | 17.863 | 18.810 | 18.955 |
 
-`aa()` returns `aa_unk` and `is_protein()` is true, so the residue is scored
-rather than skipped. The amino acid keyed terms come back zero for it, while
-`interchain_pair` returns 1.750, which matches neither ASP nor CYS. The
-difference is about 2 REU on one residue of 397, in the low resolution stage
-only, which is the stage that decides which decoys survive the filter.
-
-Not changed. `AA ASP` would populate the terms but asserts that a sulfonate
-scores as a carboxylate in the centroid tables, which is an assumption about
-the chemistry, not a bug fix.
+Pilot 7163062 is withdrawn with run 1. Its decoys passed a filter scored with
+the out of range read.
 
 ## Not addressed
 

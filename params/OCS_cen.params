@@ -3,7 +3,7 @@
 NAME OCS
 IO_STRING OCS X
 TYPE POLYMER #residue type
-AA UNK
+AA ASP
 BACKBONE_AA CYS
 # "Rotamers" here are for design using the packer.
 ROTAMERS BASIC

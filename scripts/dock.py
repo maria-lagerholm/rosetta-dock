@@ -4,15 +4,16 @@ import sys
 
 import pyrosetta
 from pyrosetta.rosetta.basic.options import set_string_vector_option
-from pyrosetta.rosetta.core.chemical import ChemicalManager
+from pyrosetta.rosetta.core.chemical import ChemicalManager, num_canonical_aas
 from pyrosetta.rosetta.core.pose import DockingPartners
 from pyrosetta.rosetta.core.scoring import ScoreType
 from pyrosetta.rosetta.protocols.analysis import InterfaceAnalyzerMover
 from pyrosetta.rosetta.protocols.docking import DockingProtocol, DockingPrepackProtocol
 from pyrosetta.rosetta.protocols.moves import MoverStatus
-from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
+from pyrosetta.rosetta.protocols.simple_moves import MutateResidue, SwitchResidueTypeSetMover
 
 MS_SUCCESS = MoverStatus.MS_SUCCESS
+NUM_CANONICAL = int(num_canonical_aas)
 
 TAG = sys.argv[1]
 DECOYS = int(sys.argv[2])
@@ -52,6 +53,19 @@ if full:
 
 pyrosetta.init(flags)
 print("extra residue types:", full, centroid, flush=True)
+
+
+# InterchainPotential sizes its env and pair tables to the twenty canonical
+# amino acids and indexes them by aa() without a bounds check, guarded only by
+# is_protein(). A protein residue whose aa() is outside that range reads past
+# the end of both arrays on every decoy. aa_unk is index 100.
+def check_amino_acids(pose):
+    for i in range(1, pose.total_residue() + 1):
+        residue = pose.residue(i)
+        if residue.is_protein() and int(residue.aa()) > NUM_CANONICAL:
+            sys.exit("residue " + residue.name() + " at " + str(i) + " is protein with aa() " +
+                     str(int(residue.aa())) + ", outside the " + str(NUM_CANONICAL) +
+                     " the docking tables hold. Name a canonical AA in its centroid params.")
 
 TYPES = ChemicalManager.get_instance().residue_type_set("fa_standard")
 PARTNERS = DockingPartners.docking_partners_from_string("A_B")
@@ -129,6 +143,10 @@ files = pyrosetta.rosetta.utility.vector1_std_string()
 files.append(CST)
 set_string_vector_option("constraints:cst_file", files)
 set_string_vector_option("constraints:cst_fa_file", files)
+
+SwitchResidueTypeSetMover("centroid").apply(start)
+check_amino_acids(start)
+SwitchResidueTypeSetMover("fa_standard").apply(start)
 
 prepack = DockingPrepackProtocol()
 prepack.set_partners(PARTNERS)
