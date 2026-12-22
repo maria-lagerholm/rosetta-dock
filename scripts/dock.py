@@ -3,7 +3,7 @@ import os
 import sys
 
 import pyrosetta
-from pyrosetta.rosetta.basic.options import set_file_vector_option
+from pyrosetta.rosetta.basic.options import set_string_vector_option
 from pyrosetta.rosetta.core.chemical import ChemicalManager
 from pyrosetta.rosetta.core.pose import DockingPartners
 from pyrosetta.rosetta.core.scoring import ScoreType
@@ -14,10 +14,19 @@ from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
 TAG = sys.argv[1]
 DECOYS = int(sys.argv[2])
 REACH = 11.0
+
+# -pH_mode is what makes HIS_P exist at all, but it also lets Rosetta repack
+# protonation during the run, which turned HIS_P 132 into HIS_D in testing.
+# Left off, the table falls back to the neutral form named in FALLBACK and the
+# charge of HSP 132 is not represented. Turn it on only with the packer pinned.
+PH_MODE = False
+FALLBACK = {"HIS_P": "HIS_D"}
 CST = "input/site_" + TAG + ".cst"
 
 flags = "-ex1 -ex2aro -mute core.io basic -out:level 200"
-flags = flags + " -no_optH true -keep_input_protonation_state -pH_mode"
+flags = flags + " -no_optH true -keep_input_protonation_state"
+if PH_MODE:
+    flags = flags + " -pH_mode"
 flags = flags + " -docking:randomize1 -docking:randomize2"
 
 params = sorted(glob.glob("input/*.params"))
@@ -32,17 +41,29 @@ PARTNERS = DockingPartners.docking_partners_from_string("A_B")
 
 
 def set_protonation(pose, path):
+    """Put back the residue forms the molecular dynamics settled.
+
+    Returns the pose indices that were set, so the packer can be told to leave
+    them alone. Without that the docking packer picks its own tautomer and the
+    table is overwritten.
+    """
+    fixed = []
     for line in open(path):
         line = line.split()
         if not line:
             continue
         number, chain, wanted = int(line[0]), line[1], line[2]
+        if not TYPES.has_name(wanted) and wanted in FALLBACK:
+            print("Rosetta has no", wanted, "here, using", FALLBACK[wanted],
+                  "for residue", number, flush=True)
+            wanted = FALLBACK[wanted]
         if not TYPES.has_name(wanted):
             sys.exit("Rosetta has no type " + wanted + " for residue " + str(number) +
                      ". Build it with Step 6b and put the params file in input/.")
         index = pose.pdb_info().pdb2pose(chain, number)
         if index == 0:
             sys.exit("residue " + str(number) + chain + " is not in the pose")
+        fixed.append(index)
         if pose.residue(index).name() == wanted:
             continue
         mutate = MutateResidue()
@@ -51,6 +72,7 @@ def set_protonation(pose, path):
         mutate.set_preserve_atom_coords(True)
         mutate.apply(pose)
         print("set", number, chain, "to", pose.residue(index).name(), flush=True)
+    return fixed
 
 
 def numbers(path):
@@ -88,8 +110,8 @@ if os.path.exists("input/protonation.tsv"):
 write_constraints(start, CST)
 files = pyrosetta.rosetta.utility.vector1_std_string()
 files.append(CST)
-set_file_vector_option("constraints:cst_file", files)
-set_file_vector_option("constraints:cst_fa_file", files)
+set_string_vector_option("constraints:cst_file", files)
+set_string_vector_option("constraints:cst_fa_file", files)
 
 prepack = DockingPrepackProtocol()
 prepack.set_partners(PARTNERS)
@@ -102,6 +124,7 @@ score = pyrosetta.create_score_function("ref2015")
 score.set_weight(ScoreType.atom_pair_constraint, 1.0)
 
 rows = []
+rejected = 0
 
 for i in range(DECOYS):
     pose = start.clone()
@@ -113,6 +136,20 @@ for i in range(DECOYS):
     docking.set_cst_weight(1.0)
     docking.apply(pose)
 
+    # A decoy that fails the low resolution filter comes back in centroid mode.
+    # Rosetta discards such a pose, so it is counted and skipped, not scored.
+    if not pose.is_fullatom():
+        rejected = rejected + 1
+        print(TAG, i, "rejected by the low resolution filter", flush=True)
+        continue
+
+    for line in open("input/protonation.tsv"):
+        line = line.split()
+        index = pose.pdb_info().pdb2pose(line[1], int(line[0]))
+        if index and pose.residue(index).name() != line[2]:
+            print("  note:", line[0], "is", pose.residue(index).name(),
+                  "not", line[2], flush=True)
+
     analyzer.apply(pose)
     name = "poses/" + TAG + "_" + str(i) + ".pdb"
     pose.dump_pdb(name)
@@ -121,6 +158,8 @@ for i in range(DECOYS):
     cst = pose.energies().total_energies()[ScoreType.atom_pair_constraint]
     rows.append([name, total, analyzer.get_interface_dG(), analyzer.get_interface_delta_sasa(), cst])
     print(name, "done, constraint energy", round(cst, 2), flush=True)
+
+print(TAG, "kept", len(rows), "of", DECOYS, "decoys,", rejected, "rejected", flush=True)
 
 with open("scores/" + TAG + ".tsv", "w") as out:
     for row in rows:
