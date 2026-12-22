@@ -9,7 +9,10 @@ from pyrosetta.rosetta.core.pose import DockingPartners
 from pyrosetta.rosetta.core.scoring import ScoreType
 from pyrosetta.rosetta.protocols.analysis import InterfaceAnalyzerMover
 from pyrosetta.rosetta.protocols.docking import DockingProtocol, DockingPrepackProtocol
+from pyrosetta.rosetta.protocols.moves import MoverStatus
 from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
+
+MS_SUCCESS = MoverStatus.MS_SUCCESS
 
 TAG = sys.argv[1]
 DECOYS = int(sys.argv[2])
@@ -29,12 +32,18 @@ if PH_MODE:
     flags = flags + " -pH_mode"
 flags = flags + " -docking:randomize1 -docking:randomize2"
 
-params = sorted(glob.glob("input/*.params"))
-if params:
-    flags = flags + " -extra_res_fa " + " ".join(params)
+# A residue type has to exist in both sets. Without the centroid file the
+# low resolution stage falls back to a generic pdb_OCS with no polymer
+# connections, which breaks the peptide bonds either side of residue 90.
+centroid = sorted(glob.glob("input/*_cen.params"))
+full = [p for p in sorted(glob.glob("input/*.params")) if p not in centroid]
+if full:
+    flags = flags + " -extra_res_fa " + " ".join(full)
+if centroid:
+    flags = flags + " -extra_res_cen " + " ".join(centroid)
 
 pyrosetta.init(flags)
-print("extra residue types:", params, flush=True)
+print("extra residue types:", full, centroid, flush=True)
 
 TYPES = ChemicalManager.get_instance().residue_type_set("fa_standard")
 PARTNERS = DockingPartners.docking_partners_from_string("A_B")
@@ -138,9 +147,12 @@ for i in range(DECOYS):
 
     # A decoy that fails the low resolution filter comes back in centroid mode.
     # Rosetta discards such a pose, so it is counted and skipped, not scored.
-    if not pose.is_fullatom():
+    # DockingProtocol can also fail after full atom refinement, which
+    # is_fullatom alone does not catch, so the move status is read too.
+    status = docking.get_last_move_status()
+    if not pose.is_fullatom() or status != MS_SUCCESS:
         rejected = rejected + 1
-        print(TAG, i, "rejected by the low resolution filter", flush=True)
+        print(TAG, i, "rejected,", "centroid" if not pose.is_fullatom() else status, flush=True)
         continue
 
     for line in open("input/protonation.tsv"):
