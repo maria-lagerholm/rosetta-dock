@@ -3,8 +3,8 @@ import os
 import sys
 
 import pyrosetta
+from pyrosetta.rosetta.basic.options import set_file_vector_option
 from pyrosetta.rosetta.core.chemical import ChemicalManager
-from pyrosetta.rosetta.basic.options import set_file_option
 from pyrosetta.rosetta.core.pose import DockingPartners
 from pyrosetta.rosetta.core.scoring import ScoreType
 from pyrosetta.rosetta.protocols.analysis import InterfaceAnalyzerMover
@@ -14,6 +14,7 @@ from pyrosetta.rosetta.protocols.simple_moves import MutateResidue
 TAG = sys.argv[1]
 DECOYS = int(sys.argv[2])
 REACH = 11.0
+CST = "input/site_" + TAG + ".cst"
 
 flags = "-ex1 -ex2aro -mute core.io basic -out:level 200"
 flags = flags + " -no_optH true -keep_input_protonation_state -pH_mode"
@@ -31,7 +32,6 @@ PARTNERS = DockingPartners.docking_partners_from_string("A_B")
 
 
 def set_protonation(pose, path):
-    """Put back the residue forms the molecular dynamics settled."""
     for line in open(path):
         line = line.split()
         if not line:
@@ -58,11 +58,6 @@ def numbers(path):
 
 
 def write_constraints(pose, path):
-    """One ambiguous block per DefA residue, over the trusted PtkA surface.
-
-    The file numbers residues by their place in the pose, so pdb2pose does the
-    translation here and a number that is not in the structure stops the run.
-    """
     active = numbers("input/defa_active.txt")
     passive = numbers("input/ptka_passive.txt")
     lines = []
@@ -80,7 +75,8 @@ def write_constraints(pose, path):
         block.append("END_AmbiguousConstraint")
         print("DefA", residue, "constrained to", len(block) - 2, "PtkA residues", flush=True)
         lines.extend(block)
-    open(path, "w").write("\n".join(lines) + "\n")
+    with open(path, "w") as out:
+        out.write("\n".join(lines) + "\n")
 
 
 start = pyrosetta.pose_from_pdb("input/complex.pdb")
@@ -89,10 +85,11 @@ print("pose", start.total_residue(), "residues", flush=True)
 if os.path.exists("input/protonation.tsv"):
     set_protonation(start, "input/protonation.tsv")
 
-CST = "input/site.cst"
 write_constraints(start, CST)
-set_file_option("constraints:cst_file", CST)
-set_file_option("constraints:cst_fa_file", CST)
+files = pyrosetta.rosetta.utility.vector1_std_string()
+files.append(CST)
+set_file_vector_option("constraints:cst_file", files)
+set_file_vector_option("constraints:cst_fa_file", files)
 
 prepack = DockingPrepackProtocol()
 prepack.set_partners(PARTNERS)
@@ -127,4 +124,4 @@ for i in range(DECOYS):
 
 with open("scores/" + TAG + ".tsv", "w") as out:
     for row in rows:
-        out.write(row[0] + "\t" + "\t".join(str(round(x, 3)) for x in row[1:]) + "\n")
+        out.write("\t".join([row[0]] + [str(round(x, 3)) for x in row[1:]]) + "\n")
