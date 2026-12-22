@@ -59,6 +59,14 @@ have rebuilt the original defect.
 Notebook Step 6d, new, builds `OCS_cen.params` on the cluster. Step 6e copies
 both files into `input/`, where it copied only `OCS.params` before.
 
+Notebook Step 6c, the torsion sign negated there too. The cell still carried
+the original sign, so rerunning it would have regenerated the mirrored
+sulfonate over the corrected file. It now also refuses to continue if CB
+measured off the MD lands more than 30 degrees from the CYS value, and no
+longer duplicates `NET_FORMAL_CHARGE` when run twice. Verified by rebuilding
+from `ocs_poly.sdf` through Steps 6b and 6c on the cluster, which reproduces
+the committed `params/OCS.params` byte for byte.
+
 ## Evidence it works
 
 Switch test above, rerun with both params files: 1.384 and 1.388 A at every
@@ -71,6 +79,33 @@ about -590 REU, which is the repulsion the broken residue was adding.
 
 Best pilot decoy `1_9.pdb`, interface dG -14.16 REU, buried SASA 1650.8 A^2,
 constraint energy 0.0.
+
+## Open: AA UNK in the centroid file
+
+Measured, not read from source. Residue 90 in centroid mode with the shipped
+file, against the same pose with residue 90 read as plain CYS, and against the
+same file with `AA ASP` substituted.
+
+| Term on residue 90 | `AA UNK` as shipped | `AA ASP` | CYS control |
+| --- | ---: | ---: | ---: |
+| `interchain_env` | 0.000 | 0.287 | |
+| `interchain_pair` | 1.750 | -0.480 | |
+| `interchain_vdw` | 22.329 | 22.329 | |
+| `interchain_cen` residue total | 24.079 | 22.136 | 21.909 |
+| `env` | 0.000 | 1.594 | |
+| `pair` | 0.000 | -2.476 | |
+| `cbeta` | 0.000 | 0.610 | |
+| `score3` residue total | 17.863 | 18.810 | 18.955 |
+
+`aa()` returns `aa_unk` and `is_protein()` is true, so the residue is scored
+rather than skipped. The amino acid keyed terms come back zero for it, while
+`interchain_pair` returns 1.750, which matches neither ASP nor CYS. The
+difference is about 2 REU on one residue of 397, in the low resolution stage
+only, which is the stage that decides which decoys survive the filter.
+
+Not changed. `AA ASP` would populate the terms but asserts that a sulfonate
+scores as a carboxylate in the centroid tables, which is an assumption about
+the chemistry, not a bug fix.
 
 ## Not addressed
 
