@@ -19,6 +19,13 @@ TAG = sys.argv[1]
 DECOYS = int(sys.argv[2])
 REACH = 11.0
 
+# Run 2 restrained DefA 95/150/152 to the exposed surface of PtkA. That surface
+# is most of the protein, so the restraint was weak, and the three residues are
+# known from mutagenesis to matter for binding, not to touch PtkA. Run 3 is the
+# same job with no restraint in sampling or scoring, to see whether the same
+# interfaces appear on their own. Pass free as the third argument for that.
+RESTRAINED = len(sys.argv) < 4 or sys.argv[3] != "free"
+
 # -pH_mode is what makes HIS_P exist at all, but it also lets Rosetta repack
 # protonation during the run, which turned HIS_P 132 into HIS_D in testing.
 # Left off, the table falls back to the neutral form named in FALLBACK and the
@@ -138,11 +145,14 @@ print("pose", start.total_residue(), "residues", flush=True)
 if os.path.exists("input/protonation.tsv"):
     set_protonation(start, "input/protonation.tsv")
 
-write_constraints(start, CST)
-files = pyrosetta.rosetta.utility.vector1_std_string()
-files.append(CST)
-set_string_vector_option("constraints:cst_file", files)
-set_string_vector_option("constraints:cst_fa_file", files)
+if RESTRAINED:
+    write_constraints(start, CST)
+    files = pyrosetta.rosetta.utility.vector1_std_string()
+    files.append(CST)
+    set_string_vector_option("constraints:cst_file", files)
+    set_string_vector_option("constraints:cst_fa_file", files)
+else:
+    print("unrestrained run, no constraint file written", flush=True)
 
 SwitchResidueTypeSetMover("centroid").apply(start)
 check_amino_acids(start)
@@ -156,7 +166,8 @@ analyzer = InterfaceAnalyzerMover(1)
 analyzer.set_pack_separated(True)
 
 score = pyrosetta.create_score_function("ref2015")
-score.set_weight(ScoreType.atom_pair_constraint, 1.0)
+if RESTRAINED:
+    score.set_weight(ScoreType.atom_pair_constraint, 1.0)
 
 rows = []
 rejected = 0
@@ -167,8 +178,8 @@ for i in range(DECOYS):
     docking = DockingProtocol()
     docking.set_partners(PARTNERS)
     docking.set_inner_cycles(50)
-    docking.set_use_constraints(True)
-    docking.set_cst_weight(1.0)
+    docking.set_use_constraints(RESTRAINED)
+    docking.set_cst_weight(1.0 if RESTRAINED else 0.0)
     docking.apply(pose)
 
     # A decoy that fails the low resolution filter comes back in centroid mode.

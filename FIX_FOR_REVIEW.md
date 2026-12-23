@@ -170,3 +170,19 @@ cluster layout and return nothing in a checkout. `tail_contacts.py` starts the
 tail at 140, `tail_site_contacts.py` at 156.
 
 The quoted heredocs in notebook Steps 6b and 6c leave `$ROOT` literal.
+
+## Run 3, unrestrained control, proposed
+
+Run 2 restrained DefA 95, 150 and 152 to 76 PtkA residues. Those 76 are the PtkA surface at relative accessibility above 0.4 with pLDDT above 70, inherited from the HADDOCK notebook, so the restraint covered most of the protein and barely narrowed the search. The three DefA residues are known from mutagenesis to be needed for binding, which does not mean they touch PtkA.
+
+Run 3 repeats run 2 with no restraint in sampling or scoring and everything else identical, the same `input/complex.pdb` with OCS at residue 90, the same params, 40 tasks times 80 decoys. `scripts/dock.py` takes `free` as its third argument for this.
+
+```
+python scripts/dock.py <task> 80 free
+```
+
+In that mode no constraint file is written, `DockingProtocol.set_use_constraints` is false, the constraint weight is 0, and `atom_pair_constraint` is left at its ref2015 weight of 0 in the score function.
+
+Both runs are then clustered separately by PtkA contact fingerprint, Jaccard 0.5, with `analysis/interface_clusters.py`, which reports cluster size, best interface dG, which of DefA 95, 150 and 152 touch PtkA, and where the tail 156 to 160 lands against both candidate sites.
+
+Run 2 stays as the restrained control and is not deleted.

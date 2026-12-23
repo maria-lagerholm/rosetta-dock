@@ -1,0 +1,11 @@
+#!/bin/bash
+#SBATCH -p cpu
+#SBATCH -t 12:00:00
+#SBATCH -n 1
+#SBATCH -c 1
+#SBATCH --array=1-40
+
+source "$ROOT/rosetta/cluster/settings.sh"
+source "$ROOT/rosetta-env/bin/activate"
+mkdir -p poses scores
+python scripts/dock.py "$SLURM_ARRAY_TASK_ID" 80 "$MODE"
