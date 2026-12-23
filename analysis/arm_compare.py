@@ -45,19 +45,19 @@ for run in sys.argv[1:]:
             sasa[parts[0]] = float(parts[3])
             cst[parts[0]] = float(parts[4])
 
-    attempted = 0
-    for path in glob.glob(run + "/slurm-*.out"):
-        for line in open(path):
-            if " kept " in line and " decoys," in line:
-                attempted = attempted + int(line.split(" of ")[1].split()[0])
+    attempted = 80 * len(glob.glob(run + "/scores/*.tsv"))
 
     order = sorted(score, key=lambda n: score[n])
-    prints = [len(score), attempted]
     print("== %s" % run)
-    print("kept %d of %d attempted" % (prints[0], prints[1]) if attempted else "kept %d" % prints[0])
+    print("kept %d of %d attempted" % (len(score), attempted))
     print("interface dG mean %.2f  best %.2f  median %.2f"
           % (statistics.mean(score.values()), min(score.values()), statistics.median(score.values())))
     print("buried surface mean %.0f" % statistics.mean(sasa.values()))
+    best50 = sorted(score, key=lambda n: score[n])[:50]
+    print("best fifty, dG mean %.2f  buried surface mean %.0f  dG per 100 square A %.2f"
+          % (statistics.mean(score[n] for n in best50),
+             statistics.mean(sasa[n] for n in best50),
+             100.0 * statistics.mean(score[n] / sasa[n] for n in best50 if sasa[n] > 0)))
     print("constraint energy mean %.2f  satisfied under 1.0 in %d of %d"
           % (statistics.mean(cst.values()), sum(1 for v in cst.values() if v < 1.0), len(cst)))
 
