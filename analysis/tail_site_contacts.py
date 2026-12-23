@@ -3,7 +3,8 @@ import glob
 RUN = "results"
 CUT = 5.0
 SITES = {"basic 189/192/199/217/221": [189, 192, 199, 217, 221],
-         "loop 87-96": list(range(87, 97))}
+         "loop 87-96": list(range(87, 97)),
+         "pocket 19/56-63/88-94": [19] + list(range(56, 64)) + list(range(88, 95))}
 TAIL = list(range(156, 161))
 
 score = {}

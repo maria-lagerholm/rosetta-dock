@@ -7,7 +7,8 @@ JOIN = 0.5
 ANCHOR = [95, 150, 152]
 TAIL = list(range(156, 161))
 SITES = {"basic 189/192/199/217/221": [189, 192, 199, 217, 221],
-         "loop 87-96": list(range(87, 97))}
+         "loop 87-96": list(range(87, 97)),
+         "pocket 19/56-63/88-94": [19] + list(range(56, 64)) + list(range(88, 95))}
 
 score = {}
 for path in glob.glob(RUN + "/scores/*.tsv"):
