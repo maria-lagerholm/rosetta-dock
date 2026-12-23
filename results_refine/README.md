@@ -1,0 +1,40 @@
+# Paired local redocking, job 7199422
+
+Starting poses 19_41 from run 2 and 31_78 from run 3, each against full length PtkA and against PtkA 1 to 219. Fifty trials per condition, 200 in all. `scripts/refine.py` with `set_docking_local_refine(True)`, no constraints, no randomization, no low resolution stage. OCS90, full length DefA and apo conditions unchanged. PtkA did not move in any trial, so the reported DefA RMSD is the ligand RMSD in the input frame.
+
+## Result
+
+| Condition | Mean dG | Best dG | Mean dSASA | Mean DefA RMSD | Mean core contacts kept |
+|---|---|---|---|---|---|
+| 19_41 full | -19.69 | -20.64 | 1409 | 0.99 A | 10.6 of 12 |
+| 19_41 trimmed | -9.42 | -17.77 | 853 | 3.77 A | 10.7 of 12 |
+| 31_78 full | -19.46 | -21.11 | 1375 | 0.83 A | 10.6 of 12 |
+| 31_78 trimmed | -8.69 | -14.90 | 837 | 5.16 A | 9.6 of 12 |
+
+The twelve core contacts are the ones both starting poses shared on PtkA residues above pLDDT 70, from `results_clustering/DefA_PtkA_contacts_19_41_31_78.csv`.
+
+## N95 to T34
+
+| Condition | Minimum | Median | Maximum |
+|---|---|---|---|
+| 19_41 full | 3.19 | 3.45 | 6.02 |
+| 19_41 trimmed | 2.87 | 3.94 | 8.00 |
+| 31_78 full | 3.15 | 3.44 | 3.56 |
+| 31_78 trimmed | 2.91 | 3.84 | 8.04 |
+
+## Reading
+
+The interface does not survive the truncation on its own. Removing PtkA 220 to 237 halves the buried surface, costs about 10 REU of interface energy, and lets DefA drift 3.8 to 5.2 A instead of 0.8 to 1.0 A. Both trimmed conditions still reach 12 of 12 core contacts in their best trial and keep a high mean, so the contact set is recoverable, but it is no longer what the protocol settles on.
+
+The full length result is the stronger reading of the same fact. With the disordered tail present DefA barely moves and buries 1400 square A. Of that interface, the part on well modelled PtkA is the 22 to 42 patch, and the rest rests on residues the model does not support.
+
+In the full length runs N95 to T34 stays near 3.4 A in every trial, and in 31_78 full it never exceeds 3.56 A across 50 trials. That contact is the most stable feature of the pose.
+
+## Files
+
+| Path | Content |
+|---|---|
+| `*.tsv` | One row per kept pose, name, total score, interface dG, dSASA, DefA RMSD, PtkA RMSD |
+| `best/` | The four starting poses and the lowest dG pose of each condition, gzipped |
+
+The criterion the reviewer set, that both truncated models recover the interface consistently, is not met, so global redocking of truncated PtkA has not been started.
