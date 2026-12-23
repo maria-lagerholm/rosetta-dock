@@ -27,7 +27,7 @@ after prepack. `-use_input_sc` changed nothing and was not added.
 Run 3 put its three largest clusters, 108, 98 and 92 poses of 2398, on PtkA 1
 to 10 and 225 to 237. Both regions are below pLDDT 70, the two disordered ends
 of the AlphaFold model, and an unrestrained global search fills them because
-they are exposed and flexible, not because they bind. `scripts/trim.py ends`
+they are exposed and flexible. Low pLDDT says the coordinates are unreliable, not that the residues cannot bind, so this removes them from the search rather than ruling them out. `scripts/trim.py ends`
 removes residues 1 to 13 and 220 to 237.
 
 ## Not a defect
@@ -35,7 +35,7 @@ removes residues 1 to 13 and 220 to 237.
 The input complex scores 587000 REU of `fa_rep` because chains A and B are
 superimposed in the file, 1877 heavy atom pairs under 2.2 A between them.
 `-docking:randomize1 -docking:randomize2` throws that placement away before
-sampling. Each chain on its own has no intrachain heavy atom pair under 2.5 A.
+sampling. Each chain on its own has no heavy atom pair under 2.5 A between residues more than one apart.
 Nothing was done about it.
 
 ## The run
@@ -44,5 +44,13 @@ Identical to run 3 otherwise. Forty tasks times 80 decoys, no restraint in
 sampling or scoring, same OCS90 params, same protonation table, same DefA.
 
 ```
-python scripts/dock.py <task> 80 free
+python scripts/dock.py <task> 80 free 14-219
 ```
+
+`dock.py` now takes the PtkA range as a fourth argument and exits if the pose
+it loaded does not match, because `input/complex.pdb` is written by `trim.py`
+and read back nowhere else, so the wrong construct would look like the right
+one. `trim.py` no longer defaults to `tail`. `run_run4.sh` sets `set -eu`,
+refuses to run outside an array, and imports pyrosetta before it starts.
+
+The traces quoted above are archived in `results_prep/`.

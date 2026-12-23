@@ -28,10 +28,12 @@ REACH = 11.0
 # The mode is named, never defaulted. A missing argument used to mean restrained,
 # so an unset MODE in the job script would have launched run 3 with the run 2
 # restraints and the two runs would not have been comparable.
-if len(sys.argv) < 4 or sys.argv[3] not in ("restrained", "free"):
-    sys.exit("usage: dock.py <task> <decoys> <restrained|free>. Name the mode, "
-             "there is no default. restrained is run 2, free is run 3.")
+if len(sys.argv) < 5 or sys.argv[3] not in ("restrained", "free"):
+    sys.exit("usage: dock.py <task> <decoys> <restrained|free> <first-last>. "
+             "Name the mode and the PtkA range you mean to dock, there is no "
+             "default for either. restrained is run 2, free is run 3.")
 RESTRAINED = sys.argv[3] == "restrained"
+EXPECT = sys.argv[4]
 
 # -pH_mode is what makes HIS_P exist at all, but it also lets Rosetta repack
 # protonation during the run, which turned HIS_P 132 into HIS_D in testing.
@@ -146,8 +148,30 @@ def write_constraints(pose, path):
         out.write("\n".join(lines) + "\n")
 
 
+# input/complex.pdb is built by trim.py and is not read back anywhere else, so
+# a run against the wrong construct would look exactly like a run against the
+# right one. The range is named on the command line and checked here.
+def check_construct(pose, expect):
+    first, last = [int(x) for x in expect.split("-")]
+    seen = []
+    for i in range(1, pose.total_residue() + 1):
+        if pose.pdb_info().chain(i) == "A":
+            seen.append(pose.pdb_info().number(i))
+    if not seen:
+        sys.exit("no chain A in input/complex.pdb")
+    if seen != list(range(first, last + 1)):
+        sys.exit("chain A is " + str(min(seen)) + " to " + str(max(seen)) + " with " +
+                 str(len(seen)) + " residues, and " + expect + " was named. Rebuild "
+                 "input/complex.pdb with trim.py or correct the argument.")
+    if not any(pose.pdb_info().chain(i) == "B" for i in range(1, pose.total_residue() + 1)):
+        sys.exit("no chain B in input/complex.pdb")
+    print("chain A", expect, len(seen), "residues, chain B",
+          start.total_residue() - len(seen), "residues", flush=True)
+
+
 start = pyrosetta.pose_from_pdb("input/complex.pdb")
 print("pose", start.total_residue(), "residues", flush=True)
+check_construct(start, EXPECT)
 
 if os.path.exists("input/protonation.tsv"):
     set_protonation(start, "input/protonation.tsv")

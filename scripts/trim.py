@@ -6,7 +6,7 @@ TARGET = sys.argv[2]
 # is what the paired local redocking used. ends drops both regions below pLDDT
 # 70, 1 to 13 and 220 to 237, because run 3 put its three largest clusters on
 # PtkA 1 to 10 and 225 to 237 and those are the two disordered ends.
-MODE = sys.argv[3] if len(sys.argv) > 3 else "tail"
+MODE = sys.argv[3] if len(sys.argv) > 3 else ""
 if MODE == "tail":
     DROP = list(range(220, 238))
 elif MODE == "ends":

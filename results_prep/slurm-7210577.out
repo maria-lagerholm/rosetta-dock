@@ -1,0 +1,36 @@
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                  PyRosetta-4                                  │
+│               Created in JHU by Sergey Lyskov and PyRosetta Team              │
+│               (C) Copyright Rosetta Commons Member Institutions               │
+│                                                                               │
+│ NOTE: USE OF PyRosetta FOR COMMERCIAL PURPOSES REQUIRES PURCHASE OF A LICENSE │
+│          See LICENSE.PyRosetta.md or email license@uw.edu for details         │
+└───────────────────────────────────────────────────────────────────────────────┘
+PyRosetta-4 2026 [Rosetta PyRosetta4.Release.python313.ubuntu 2026.29+releasequarterly.80a0635615099e1b918474a63acba7b1de6fd107 2026-07-14T16:24:11] retrieved from: http://www.pyrosetta.org
+total fa_rep 587297
+residues above 100 REU: 282
+   5315.2 B57 ARG
+   4976.8 A29 TYR
+   4574.0 B36 TYR
+   4539.6 A78 LEU
+   4340.5 A37 GLU
+   4239.0 B137 LEU
+   4223.9 B136 HIS
+   4164.3 B133 GLU
+   4156.3 B54 ILE
+   4140.3 B69 ARG
+   4136.0 A36 ILE
+   4127.5 A101 LEU
+   4084.7 A159 ILE
+   4038.9 B31 LEU
+   3972.3 B21 VAL
+   3963.8 A155 TYR
+   3943.9 B24 PHE
+   3935.5 B67 ARG
+   3913.3 B39 MET
+   3893.0 A60 SER
+   3872.5 B72 LEU
+   3869.2 B76 GLU
+   3827.2 B109 ARG
+   3796.2 B80 LYS
+   3779.2 A49 MET

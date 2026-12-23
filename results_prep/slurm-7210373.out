@@ -1,0 +1,26 @@
+=== without use_input_sc
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                  PyRosetta-4                                  │
+│               Created in JHU by Sergey Lyskov and PyRosetta Team              │
+│               (C) Copyright Rosetta Commons Member Institutions               │
+│                                                                               │
+│ NOTE: USE OF PyRosetta FOR COMMERCIAL PURPOSES REQUIRES PURCHASE OF A LICENSE │
+│          See LICENSE.PyRosetta.md or email license@uw.edu for details         │
+└───────────────────────────────────────────────────────────────────────────────┘
+PyRosetta-4 2026 [Rosetta PyRosetta4.Release.python313.ubuntu 2026.29+releasequarterly.80a0635615099e1b918474a63acba7b1de6fd107 2026-07-14T16:24:11] retrieved from: http://www.pyrosetta.org
+input                  59NZ-161OD1 3.34  59CE-162O 3.00  fa_rep total 586860.3  Lys59 3300.3
+after clone check      59NZ-161OD1 3.34  59CE-162O 3.00  fa_rep total 586860.3  Lys59 3300.3
+after prepack          59NZ-161OD1 3.51  59CE-162O 3.00  fa_rep total 589163.0  Lys59 3080.3
+=== with use_input_sc
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                  PyRosetta-4                                  │
+│               Created in JHU by Sergey Lyskov and PyRosetta Team              │
+│               (C) Copyright Rosetta Commons Member Institutions               │
+│                                                                               │
+│ NOTE: USE OF PyRosetta FOR COMMERCIAL PURPOSES REQUIRES PURCHASE OF A LICENSE │
+│          See LICENSE.PyRosetta.md or email license@uw.edu for details         │
+└───────────────────────────────────────────────────────────────────────────────┘
+PyRosetta-4 2026 [Rosetta PyRosetta4.Release.python313.ubuntu 2026.29+releasequarterly.80a0635615099e1b918474a63acba7b1de6fd107 2026-07-14T16:24:11] retrieved from: http://www.pyrosetta.org
+input                  59NZ-161OD1 3.34  59CE-162O 3.00  fa_rep total 586860.3  Lys59 3300.3
+after clone check      59NZ-161OD1 3.34  59CE-162O 3.00  fa_rep total 586860.3  Lys59 3300.3
+after prepack          59NZ-161OD1 3.51  59CE-162O 3.00  fa_rep total 589225.6  Lys59 3065.4
