@@ -186,3 +186,22 @@ In that mode no constraint file is written, `DockingProtocol.set_use_constraints
 Both runs are then clustered separately by PtkA contact fingerprint, Jaccard 0.5, with `analysis/interface_clusters.py`, which reports cluster size, best interface dG, which of DefA 95, 150 and 152 touch PtkA, and where the tail 156 to 160 lands against both candidate sites.
 
 Run 2 stays as the restrained control and is not deleted.
+
+## Lysine 59 clash introduced by the docking protocol, open
+
+The receptor leaves `input/complex.pdb` clean and arrives at every saved pose
+clashing. Measured on the cluster input and on all eight archived refinement
+structures.
+
+| Atom pair | input/complex.pdb | every saved pose |
+|---|---|---|
+| Lys59 NZ to Asp161 OD1 | 3.34 A | 1.92 A |
+| Lys59 CE to Thr162 O | 3.00 A | 2.01 A |
+
+The distance is identical in all eight, so it is set before refinement, in the
+centroid round trip or in `DockingPrepackProtocol`, not by docking itself.
+Lys59 carries about 66 REU of `fa_rep` in pose 38_11. Lys59 is the Walker A
+lysine, so this sits in the ATP site. DefA stays at least 16.5 A from these
+three residues in the refinement structures, so it does not explain the
+truncation result, but it blocks any quantitative statement about the active
+site. Found by the Codex review, verified here.

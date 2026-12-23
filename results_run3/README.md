@@ -13,7 +13,7 @@ Inputs are the same `complex.pdb`, `protonation.tsv`, `OCS.params` and `OCS_cen.
 | Poses with a peptide bond outside 1.20 to 1.50 A | 0 | 0 |
 | Best interface dG | -17.83, pose 38_11 | -18.43, pose 33_58 |
 | Tail 156 to 160 within 5.0 A of the basic patch | 98 | 118 |
-| Tail within 5.0 A of the loop 87 to 96 | 43 | 57 |
+| Tail within 5.0 A of the loop 87 to 96 | 43 | 42 |
 | Tail within 5.0 A of the ATP pocket | 51 | not measured in the original pass |
 
 Removing the restraint raised the keep rate from 43 to 75 percent and left the best interface dG unchanged within 0.6 REU. The restrained run was not buying affinity.
@@ -24,7 +24,7 @@ Removing the restraint raised the keep rate from 43 to 75 percent and left the b
 
 The fourth cluster, 44 poses, sits on 191 to 196, inside the basic patch.
 
-Pose 38_11, the best interface dG of the run, touches PtkA 56, 57, 58, 61 and 88 with the tail, which is the Walker A loop and the active site loop, and also reaches 189. It is the only high ranking pose that lands on the pocket.
+Pose 38_11, the best interface dG of the run, touches PtkA 56, 57, 58, 61 and 88 with the tail, which is the Walker A loop and the active site loop, and also reaches 189. It is the best scoring pose that lands on the pocket. Two others reach it, 13_75 at -13.60 and 17_11 at -11.32.
 
 ## Caveat on the cluster file
 
