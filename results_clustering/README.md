@@ -21,4 +21,4 @@ Twenty six run 3 poses had zero interface dSASA and were removed. Run 2 had none
 
 ## Counts after removing the termini
 
-Dropping low confidence PtkA residues cost run 2 seven poses and run 3 370. Nine of every twenty run 3 poses that survive do so on contacts the model does not support, which matches the unrestrained search filling the floppy ends.
+Dropping low confidence PtkA residues left 7 run 2 poses and 370 run 3 poses with no interface at all. One run 3 pose in six touches PtkA only through those residues, which matches the unrestrained search filling the floppy ends.
