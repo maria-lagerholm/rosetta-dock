@@ -66,6 +66,7 @@ for run in sys.argv[1:]:
         marks[name] = fingerprint(run + "/" + name)
     used = set()
     clusters = []
+    order = sorted(score, key=lambda n: (score[n], n))
     for head in order:
         if head in used or not marks[head]:
             continue
@@ -81,15 +82,31 @@ for run in sys.argv[1:]:
         clusters.append(members)
     clusters.sort(key=len, reverse=True)
 
+    # Every cluster is tested. Only five are printed. Testing the printed five
+    # would have missed a qualifying sixth behind five larger ones drawn from
+    # too few tasks.
     converged = False
+    for members in clusters:
+        if len(members) >= MIN_SIZE and len(set(task_of(m) for m in members)) >= MIN_TASKS:
+            converged = True
     print("clusters %d of %d poses with a contact" % (len(clusters), sum(len(c) for c in clusters)))
     for members in clusters[:5]:
         tasks = len(set(task_of(m) for m in members))
         ok = len(members) >= MIN_SIZE and tasks >= MIN_TASKS
-        if ok:
-            converged = True
-        print("   size %d from %d tasks, best %s dG %.2f%s"
+        ranks = sorted(order.index(m) + 1 for m in members)
+        print("   size %d from %d tasks, best %s dG %.2f, member ranks %d to %d%s"
               % (len(members), tasks, members[0].split("/")[-1], score[members[0]],
-                 "  MEETS THE CRITERION" if ok else ""))
+                 ranks[0], ranks[-1], "  MEETS THE CRITERION" if ok else ""))
     print("converged:", "yes" if converged else "no")
+
+    with open(run + "/clusters.txt", "w") as out:
+        for members in clusters:
+            for m in members:
+                out.write("%s\t%d\t%.3f\t%s\n"
+                          % (members[0].split("/")[-1], len(members), score[m],
+                             m.split("/")[-1]))
+    with open(run + "/fingerprints.txt", "w") as out:
+        for name in order:
+            pairs = " ".join("%d-%d" % pq for pq in sorted(marks[name]))
+            out.write("%s\t%s\n" % (name.split("/")[-1], pairs))
     print()

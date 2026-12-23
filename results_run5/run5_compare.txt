@@ -5,11 +5,11 @@ buried surface mean 876
 best fifty, dG mean -12.93  buried surface mean 1146  dG per 100 square A -1.22
 constraint energy mean 0.34  satisfied under 1.0 in 482 of 550
 clusters 335 of 550 poses with a contact
-   size 8 from 5 tasks, best 12_39.pdb dG -10.47
-   size 7 from 5 tasks, best 4_41.pdb dG -7.05
-   size 7 from 6 tasks, best 2_31.pdb dG -5.96
-   size 7 from 6 tasks, best 14_15.pdb dG -4.69
-   size 6 from 5 tasks, best 11_79.pdb dG -8.67
+   size 8 from 5 tasks, best 12_39.pdb dG -10.47, member ranks 53 to 400
+   size 7 from 5 tasks, best 4_41.pdb dG -7.05, member ranks 152 to 518
+   size 7 from 6 tasks, best 2_31.pdb dG -5.96, member ranks 202 to 511
+   size 7 from 6 tasks, best 14_15.pdb dG -4.69, member ranks 260 to 437
+   size 6 from 5 tasks, best 11_79.pdb dG -8.67, member ranks 101 to 519
 converged: no
 
 == run5_c1
@@ -19,11 +19,11 @@ buried surface mean 754
 best fifty, dG mean -10.21  buried surface mean 910  dG per 100 square A -1.21
 constraint energy mean 0.44  satisfied under 1.0 in 469 of 541
 clusters 333 of 541 poses with a contact
-   size 8 from 7 tasks, best 6_67.pdb dG -5.11
-   size 6 from 5 tasks, best 17_39.pdb dG -10.62
-   size 6 from 5 tasks, best 4_73.pdb dG -7.01
-   size 6 from 6 tasks, best 8_63.pdb dG -3.81
-   size 6 from 6 tasks, best 2_67.pdb dG -2.05
+   size 8 from 7 tasks, best 6_67.pdb dG -5.11, member ranks 183 to 487
+   size 6 from 5 tasks, best 17_39.pdb dG -10.62, member ranks 17 to 267
+   size 6 from 5 tasks, best 4_73.pdb dG -7.01, member ranks 89 to 358
+   size 6 from 6 tasks, best 8_63.pdb dG -3.81, member ranks 257 to 501
+   size 6 from 6 tasks, best 2_67.pdb dG -2.05, member ranks 365 to 525
 converged: no
 
 == run5_c2
@@ -33,11 +33,11 @@ buried surface mean 804
 best fifty, dG mean -12.58  buried surface mean 1082  dG per 100 square A -1.28
 constraint energy mean 0.49  satisfied under 1.0 in 474 of 550
 clusters 322 of 550 poses with a contact
-   size 7 from 5 tasks, best 5_33.pdb dG -18.49
-   size 7 from 6 tasks, best 4_35.pdb dG -8.06
-   size 6 from 6 tasks, best 6_35.pdb dG -1.09
-   size 5 from 5 tasks, best 4_27.pdb dG -12.45
-   size 5 from 5 tasks, best 14_40.pdb dG -10.34
+   size 7 from 5 tasks, best 5_33.pdb dG -18.49, member ranks 1 to 124
+   size 7 from 6 tasks, best 4_35.pdb dG -8.06, member ranks 79 to 403
+   size 6 from 6 tasks, best 6_35.pdb dG -1.09, member ranks 397 to 545
+   size 5 from 5 tasks, best 4_27.pdb dG -12.45, member ranks 20 to 159
+   size 5 from 5 tasks, best 14_40.pdb dG -10.34, member ranks 41 to 275
 converged: no
 
 == run5_c3
@@ -47,10 +47,10 @@ buried surface mean 735
 best fifty, dG mean -11.07  buried surface mean 955  dG per 100 square A -1.26
 constraint energy mean 0.43  satisfied under 1.0 in 407 of 466
 clusters 278 of 466 poses with a contact
-   size 11 from 7 tasks, best 16_21.pdb dG -5.57  MEETS THE CRITERION
-   size 6 from 6 tasks, best 2_9.pdb dG -20.68
-   size 6 from 4 tasks, best 12_35.pdb dG -6.24
-   size 6 from 6 tasks, best 19_73.pdb dG -4.49
-   size 5 from 5 tasks, best 11_36.pdb dG -11.63
+   size 11 from 7 tasks, best 16_21.pdb dG -5.57, member ranks 146 to 373  MEETS THE CRITERION
+   size 6 from 6 tasks, best 2_9.pdb dG -20.68, member ranks 1 to 60
+   size 6 from 4 tasks, best 12_35.pdb dG -6.24, member ranks 123 to 395
+   size 6 from 6 tasks, best 19_73.pdb dG -4.49, member ranks 200 to 460
+   size 5 from 5 tasks, best 11_36.pdb dG -11.63, member ranks 17 to 290
 converged: yes
 
