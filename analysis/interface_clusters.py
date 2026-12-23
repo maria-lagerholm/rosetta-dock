@@ -1,6 +1,8 @@
 import glob
 import sys
 
+import numpy
+
 RUN = sys.argv[1] if len(sys.argv) > 1 else "results"
 CUT = 5.0
 JOIN = 0.5
@@ -17,41 +19,31 @@ for path in glob.glob(RUN + "/scores/*.tsv"):
         score[parts[0]] = float(parts[2])
 
 
-def atoms(name):
-    a, b = [], []
+def read(name):
+    a_num, a_xyz, b_num, b_xyz = [], [], [], []
     for line in open(RUN + "/" + name):
         if not line.startswith(("ATOM", "HETATM")) or line[76:78].strip() == "H":
             continue
-        point = (float(line[30:38]), float(line[38:46]), float(line[46:54]))
+        point = [float(line[30:38]), float(line[38:46]), float(line[46:54])]
         number = int(line[22:26])
         if line[21] == "A":
-            a.append((number, point))
+            a_num.append(number)
+            a_xyz.append(point)
         else:
-            b.append((number, point))
-    return a, b
-
-
-def near(pa, pb):
-    d = 0.0
-    for i in range(3):
-        d = d + (pa[i] - pb[i]) ** 2
-    return d <= CUT * CUT
+            b_num.append(number)
+            b_xyz.append(point)
+    return (numpy.array(a_num), numpy.array(a_xyz),
+            numpy.array(b_num), numpy.array(b_xyz))
 
 
 def fingerprint(name):
-    a, b = atoms(name)
-    face = set()
-    anchor = set()
-    tail = set()
-    for na, pa in a:
-        for nb, pb in b:
-            if not near(pa, pb):
-                continue
-            face.add(na)
-            if nb in ANCHOR:
-                anchor.add(nb)
-            if nb in TAIL:
-                tail.add(na)
+    a_num, a_xyz, b_num, b_xyz = read(name)
+    gap = a_xyz[:, None, :] - b_xyz[None, :, :]
+    close = (gap * gap).sum(axis=2) <= CUT * CUT
+    face = set(a_num[close.any(axis=1)].tolist())
+    anchor = set(b_num[close.any(axis=0)].tolist()) & set(ANCHOR)
+    tail_pairs = close[:, numpy.isin(b_num, TAIL)]
+    tail = set(a_num[tail_pairs.any(axis=1)].tolist())
     return face, anchor, tail
 
 
@@ -64,9 +56,8 @@ clusters = []
 for name, dg, face, anchor, tail in poses:
     placed = False
     for cluster in clusters:
-        head = cluster["face"]
-        shared = len(head & face)
-        union = len(head | face)
+        shared = len(cluster["face"] & face)
+        union = len(cluster["face"] | face)
         if union and shared / union >= JOIN:
             cluster["members"].append(name)
             cluster["anchor"].update(anchor)
@@ -80,13 +71,10 @@ for name, dg, face, anchor, tail in poses:
 clusters.sort(key=lambda c: -len(c["members"]))
 print("poses", len(poses), "clusters", len(clusters))
 for cluster in clusters[:10]:
-    hits = {}
-    for key, members in SITES.items():
-        hits[key] = sorted(cluster["tail"] & set(members))
     print("")
     print("size %d   best %s dG %.2f" % (len(cluster["members"]),
                                          cluster["best"].split("/")[-1], cluster["dg"]))
-    print("   PtkA face", sorted(cluster["face"])[:20])
+    print("   PtkA face", sorted(cluster["face"])[:25])
     print("   DefA 95/150/152 in contact", sorted(cluster["anchor"]))
-    for key in SITES:
-        print("   tail reaches", key, hits[key])
+    for key, members in SITES.items():
+        print("   tail reaches", key, sorted(cluster["tail"] & set(members)))

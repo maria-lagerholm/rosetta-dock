@@ -1,0 +1,71 @@
+poses 1382 clusters 348
+
+size 28   best 11_65.pdb dG -12.97
+   PtkA face [188, 189, 191, 192, 193, 217, 218, 219, 220, 221]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 [189, 192, 217, 221]
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 []
+
+size 25   best 11_72.pdb dG -14.23
+   PtkA face [30, 33, 34, 37, 38, 41, 42, 43, 44, 46, 73, 75, 156]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 [199]
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 []
+
+size 24   best 6_1.pdb dG -16.53
+   PtkA face [1, 3, 4, 7, 85, 86, 87, 90, 91, 98, 108, 130, 131, 132, 133, 134]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 []
+   tail reaches loop 87-96 [87, 88, 90, 91]
+   tail reaches pocket 19/56-63/88-94 [88, 90, 91]
+
+size 23   best 12_59.pdb dG -13.12
+   PtkA face [105, 106, 107, 108, 133, 134, 137, 138, 140, 141, 142, 143, 168, 169, 172, 197, 204]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 []
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 []
+
+size 21   best 10_28.pdb dG -12.76
+   PtkA face [55, 85, 86, 133, 134, 135, 136, 137, 167, 168, 169, 170]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 [189]
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 [56]
+
+size 21   best 35_30.pdb dG -12.43
+   PtkA face [96, 98, 99, 108, 109, 113]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 []
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 []
+
+size 18   best 40_41.pdb dG -14.94
+   PtkA face [97, 98, 99, 104, 107, 108, 109, 110, 111, 112, 113, 130, 142, 143, 146, 150]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 []
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 []
+
+size 18   best 26_29.pdb dG -11.46
+   PtkA face [38, 41, 42, 43, 44, 149, 179, 206, 208]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 []
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 []
+
+size 18   best 18_2.pdb dG -10.39
+   PtkA face [106, 107, 108, 109, 110, 113, 142, 143]
+   DefA 95/150/152 in contact [95, 152]
+   tail reaches basic 189/192/199/217/221 []
+   tail reaches loop 87-96 []
+   tail reaches pocket 19/56-63/88-94 []
+
+size 17   best 6_39.pdb dG -15.01
+   PtkA face [96, 98, 99, 106, 107, 108, 113, 130, 137, 141, 142, 143]
+   DefA 95/150/152 in contact [95, 150, 152]
+   tail reaches basic 189/192/199/217/221 []
+   tail reaches loop 87-96 [96]
+   tail reaches pocket 19/56-63/88-94 []

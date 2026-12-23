@@ -1,4 +1,4 @@
-# Run 2, job 7164702
+# Run 2, restrained, job 7164702
 
 Production array, 40 tasks times 80 decoys, PyRosetta 2026.29, ref2015, DockingProtocol with ambiguous CA to CA site constraints.
 

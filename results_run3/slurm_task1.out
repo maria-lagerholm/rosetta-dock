@@ -1,0 +1,423 @@
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                  PyRosetta-4                                  │
+│               Created in JHU by Sergey Lyskov and PyRosetta Team              │
+│               (C) Copyright Rosetta Commons Member Institutions               │
+│                                                                               │
+│ NOTE: USE OF PyRosetta FOR COMMERCIAL PURPOSES REQUIRES PURCHASE OF A LICENSE │
+│          See LICENSE.PyRosetta.md or email license@uw.edu for details         │
+└───────────────────────────────────────────────────────────────────────────────┘
+PyRosetta-4 2026 [Rosetta PyRosetta4.Release.python313.ubuntu 2026.29+releasequarterly.80a0635615099e1b918474a63acba7b1de6fd107 2026-07-14T16:24:11] retrieved from: http://www.pyrosetta.org
+extra residue types: ['input/OCS.params'] ['input/OCS_cen.params']
+pose 397 residues
+Rosetta has no HIS_P here, using HIS_D for residue 132
+set 132 B to HIS_D
+unrestrained run, no constraint file written
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_0.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_1.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_2.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_3.pdb done, constraint energy 0.0
+1 4 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_5.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_6.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_7.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_8.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_9.pdb done, constraint energy 0.0
+1 10 rejected, centroid
+1 11 rejected, MoverStatus.FAIL_RETRY
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_12.pdb done, constraint energy 0.0
+1 13 rejected, centroid
+1 14 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_15.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_16.pdb done, constraint energy 0.0
+  note: 132 is HIS_D not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_17.pdb done, constraint energy 0.0
+1 18 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_19.pdb done, constraint energy 0.0
+1 20 rejected, centroid
+1 21 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_22.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_23.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_24.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_25.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_26.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_27.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_28.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_29.pdb done, constraint energy 0.0
+1 30 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_31.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_32.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_33.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_34.pdb done, constraint energy 0.0
+1 35 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_36.pdb done, constraint energy 0.0
+  note: 9 is HIS_D not HIS
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_37.pdb done, constraint energy 0.0
+  note: 9 is HIS_D not HIS
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_38.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_39.pdb done, constraint energy 0.0
+1 40 rejected, centroid
+core.scoring.sc.ShapeComplementarityCalculator: [ ERROR ] Failed: No molecular dots for surface 0
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface   note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_41.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_42.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_43.pdb done, constraint energy 0.0
+1 44 rejected, centroid
+  note: 9 is HIS_D not HIS
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_45.pdb done, constraint energy 0.0
+1 46 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_47.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_48.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_49.pdb done, constraint energy 0.0
+1 50 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_51.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_52.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_53.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_54.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_55.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_56.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_57.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_58.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_59.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_60.pdb done, constraint energy 0.0
+1 61 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_62.pdb done, constraint energy 0.0
+1 63 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_64.pdb done, constraint energy 0.0
+1 65 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_66.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_67.pdb done, constraint energy 0.0
+1 68 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_69.pdb done, constraint energy 0.0
+detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+pro  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_70.pdb done, constraint energy 0.0
+1 71 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_72.pdb done, constraint energy 0.0
+1 73 rejected, centroid
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_74.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_75.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_76.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_77.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+  note: 136 is HIS_D not HIS
+poses/1_78.pdb done, constraint energy 0.0
+1 79 rejected, centroid
+1 kept 59 of 80 decoys, 21 rejected
+tocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...
+protocols.geometry.RB_geometry: [ WARNING ] centroids_by_jump_int called but no interface detected!!
+protocols.geometry.RB_geometry: [ WARNING ] calling centroids_by_jump...

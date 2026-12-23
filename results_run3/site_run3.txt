@@ -1,0 +1,18 @@
+== basic 189/192/199/217/221 -- 98 poses with tail contact
+   38_11.pdb          dG  -17.83   touches [189]
+   7_19.pdb           dG  -17.79   touches [221]
+   18_18.pdb          dG  -16.46   touches [189]
+   31_25.pdb          dG  -10.56   touches [189]
+   38_58.pdb          dG   -9.74   touches [192, 217]
+== loop 87-96 -- 43 poses with tail contact
+   38_11.pdb          dG  -17.83   touches [88]
+   17_11.pdb          dG  -11.32   touches [88]
+   24_59.pdb          dG   -9.55   touches [94]
+   28_62.pdb          dG   -9.43   touches [88]
+   40_69.pdb          dG   -8.78   touches [94, 95, 96]
+== pocket 19/56-63/88-94 -- 51 poses with tail contact
+   38_11.pdb          dG  -17.83   touches [56, 57, 58, 61, 88]
+   13_75.pdb          dG  -13.60   touches [56]
+   17_11.pdb          dG  -11.32   touches [56, 57, 58, 88]
+   39_10.pdb          dG  -11.24   touches [56]
+   31_25.pdb          dG  -10.56   touches [56]
