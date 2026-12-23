@@ -1,0 +1,73 @@
+run run3 all residues
+dropped for zero interface 26
+poses 2362 clusters 2140
+
+size 4   best 11_5.pdb dG -8.89
+   PtkA face [1, 4, 5, 7, 85, 86]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 37_30.pdb dG -16.94
+   PtkA face [1, 2, 3, 5, 6, 10]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 23_52.pdb dG -13.18
+   PtkA face [224, 225, 228, 229, 230, 231, 232, 233, 235, 236]
+   DefA 95/150/152 in the head pose [150]
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 26_31.pdb dG -9.65
+   PtkA face [41, 42, 43, 44, 46, 148, 149, 152, 153, 176, 179, 206]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 31_46.pdb dG -9.53
+   PtkA face [1, 2, 3, 4, 5, 6, 9]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 12_72.pdb dG -8.49
+   PtkA face [1, 2, 5, 6, 9, 13]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 26_22.pdb dG -8.01
+   PtkA face [53, 54, 55, 166, 191, 193, 194, 197]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 3_5.pdb dG -7.90
+   PtkA face [225, 228, 229, 231]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 6_32.pdb dG -7.62
+   PtkA face [3, 6, 7, 9, 10, 13]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
+
+size 3   best 2_48.pdb dG -6.57
+   PtkA face [54, 55, 86, 166, 167, 191, 193, 194, 197]
+   DefA 95/150/152 in the head pose []
+   head tail reaches basic 189/192/199/217/221 []
+   head tail reaches loop 87-96 []
+   head tail reaches pocket 19/56-63/88-94 []
