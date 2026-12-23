@@ -23,8 +23,15 @@ REACH = 11.0
 # is most of the protein, so the restraint was weak, and the three residues are
 # known from mutagenesis to matter for binding, not to touch PtkA. Run 3 is the
 # same job with no restraint in sampling or scoring, to see whether the same
-# interfaces appear on their own. Pass free as the third argument for that.
-RESTRAINED = len(sys.argv) < 4 or sys.argv[3] != "free"
+# interfaces appear on their own.
+#
+# The mode is named, never defaulted. A missing argument used to mean restrained,
+# so an unset MODE in the job script would have launched run 3 with the run 2
+# restraints and the two runs would not have been comparable.
+if len(sys.argv) < 4 or sys.argv[3] not in ("restrained", "free"):
+    sys.exit("usage: dock.py <task> <decoys> <restrained|free>. Name the mode, "
+             "there is no default. restrained is run 2, free is run 3.")
+RESTRAINED = sys.argv[3] == "restrained"
 
 # -pH_mode is what makes HIS_P exist at all, but it also lets Rosetta repack
 # protonation during the run, which turned HIS_P 132 into HIS_D in testing.

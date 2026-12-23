@@ -5,6 +5,11 @@
 #SBATCH -c 1
 #SBATCH --array=1-40
 
+if [ "$MODE" != "restrained" ] && [ "$MODE" != "free" ]; then
+    echo "set MODE to restrained or free before submitting, there is no default" >&2
+    exit 1
+fi
+
 source "$ROOT/rosetta/cluster/settings.sh"
 source "$ROOT/rosetta-env/bin/activate"
 mkdir -p poses scores
