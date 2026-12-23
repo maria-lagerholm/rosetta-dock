@@ -1,0 +1,126 @@
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                  PyRosetta-4                                  │
+│               Created in JHU by Sergey Lyskov and PyRosetta Team              │
+│               (C) Copyright Rosetta Commons Member Institutions               │
+│                                                                               │
+│ NOTE: USE OF PyRosetta FOR COMMERCIAL PURPOSES REQUIRES PURCHASE OF A LICENSE │
+│          See LICENSE.PyRosetta.md or email license@uw.edu for details         │
+└───────────────────────────────────────────────────────────────────────────────┘
+PyRosetta-4 2026 [Rosetta PyRosetta4.Release.python313.ubuntu 2026.29+releasequarterly.80a0635615099e1b918474a63acba7b1de6fd107 2026-07-14T16:24:11] retrieved from: http://www.pyrosetta.org
+extra residue types: ['input/OCS.params'] ['input/OCS_cen.params']
+pose 397 residues
+Rosetta has no HIS_P here, using HIS_D for residue 132
+set 132 B to HIS_D
+DefA 95 constrained to 76 PtkA residues
+DefA 150 constrained to 76 PtkA residues
+DefA 152 constrained to 76 PtkA residues
+  note: 132 is HIS_D not HIS_P
+poses/1_0.pdb done, constraint energy 0.0
+1 1 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_2.pdb done, constraint energy 0.91
+  note: 132 is HIS_D not HIS_P
+poses/1_3.pdb done, constraint energy 0.99
+1 4 rejected, centroid
+1 5 rejected, centroid
+1 6 rejected, MoverStatus.FAIL_RETRY
+  note: 132 is HIS not HIS_P
+poses/1_7.pdb done, constraint energy 0.15
+1 8 rejected, centroid
+1 9 rejected, centroid
+  note: 132 is HIS_D not HIS_P
+poses/1_10.pdb done, constraint energy 0.0
+1 11 rejected, centroid
+1 12 rejected, centroid
+1 13 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_14.pdb done, constraint energy 0.0
+  note: 132 is HIS_D not HIS_P
+poses/1_15.pdb done, constraint energy 0.98
+1 16 rejected, centroid
+1 17 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_18.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+poses/1_19.pdb done, constraint energy 0.0
+1 20 rejected, centroid
+1 21 rejected, centroid
+1 22 rejected, centroid
+1 23 rejected, centroid
+1 24 rejected, centroid
+1 25 rejected, centroid
+1 26 rejected, centroid
+1 27 rejected, centroid
+1 28 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_29.pdb done, constraint energy 0.1
+1 30 rejected, centroid
+1 31 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_32.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+poses/1_33.pdb done, constraint energy 0.23
+1 34 rejected, centroid
+1 35 rejected, centroid
+1 36 rejected, centroid
+1 37 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_38.pdb done, constraint energy 0.0
+1 39 rejected, centroid
+1 40 rejected, centroid
+1 41 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_42.pdb done, constraint energy 0.0
+1 43 rejected, centroid
+1 44 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_45.pdb done, constraint energy 0.71
+  note: 132 is HIS not HIS_P
+poses/1_46.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+poses/1_47.pdb done, constraint energy 1.91
+1 48 rejected, centroid
+1 49 rejected, centroid
+  note: 132 is HIS_D not HIS_P
+poses/1_50.pdb done, constraint energy 0.18
+1 51 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_52.pdb done, constraint energy 0.0
+1 53 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_54.pdb done, constraint energy 0.16
+1 55 rejected, centroid
+1 56 rejected, centroid
+1 57 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_58.pdb done, constraint energy 0.26
+1 59 rejected, centroid
+1 60 rejected, centroid
+  note: 132 is HIS_D not HIS_P
+poses/1_61.pdb done, constraint energy 0.66
+  note: 132 is HIS not HIS_P
+poses/1_62.pdb done, constraint energy 0.24
+1 63 rejected, centroid
+1 64 rejected, centroid
+1 65 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_66.pdb done, constraint energy 0.36
+1 67 rejected, centroid
+1 68 rejected, centroid
+1 69 rejected, centroid
+  note: 132 is HIS_D not HIS_P
+poses/1_70.pdb done, constraint energy 0.1
+1 71 rejected, centroid
+1 72 rejected, centroid
+1 73 rejected, centroid
+  note: 132 is HIS not HIS_P
+poses/1_74.pdb done, constraint energy 6.43
+  note: 132 is HIS not HIS_P
+poses/1_75.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+poses/1_76.pdb done, constraint energy 0.0
+  note: 132 is HIS not HIS_P
+poses/1_77.pdb done, constraint energy 0.12
+1 78 rejected, centroid
+1 79 rejected, centroid
+1 kept 29 of 80 decoys, 51 rejected
