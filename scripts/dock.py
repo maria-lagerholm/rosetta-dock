@@ -161,9 +161,15 @@ if RESTRAINED:
 else:
     print("unrestrained run, no constraint file written", flush=True)
 
-SwitchResidueTypeSetMover("centroid").apply(start)
-check_amino_acids(start)
-SwitchResidueTypeSetMover("fa_standard").apply(start)
+# The check needs a centroid pose, but the round trip used to be applied to
+# start itself. Centroid has no side chains, so coming back rebuilt every side
+# chain at a default rotamer and the prepack packer then settled Lysine 59 at
+# 1.92 A from Aspartate 161 OD1, against 3.34 A in the input. Measured in
+# rosetta/clash on the cluster: input 3.34, after the round trip 9.00, after
+# prepack 1.92. Checking a clone leaves start at 3.51 A after prepack.
+probe = start.clone()
+SwitchResidueTypeSetMover("centroid").apply(probe)
+check_amino_acids(probe)
 
 prepack = DockingPrepackProtocol()
 prepack.set_partners(PARTNERS)
