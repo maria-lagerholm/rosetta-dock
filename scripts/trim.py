@@ -2,7 +2,9 @@ import sys
 
 SOURCE = sys.argv[1]
 TARGET = sys.argv[2]
-DROP = list(range(1, 14)) + list(range(220, 238))
+# PtkA 1 to 219. Only the C-terminal low confidence tail is removed, so the
+# comparison is against the full chain and not against two changes at once.
+DROP = list(range(220, 238))
 
 out = open(TARGET, "w")
 for line in open(SOURCE):

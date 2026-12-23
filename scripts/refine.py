@@ -35,6 +35,29 @@ PARTNERS = DockingPartners.docking_partners_from_string("A_B")
 start = pyrosetta.pose_from_pdb(START)
 print("pose", start.total_residue(), "residues", flush=True)
 
+# Partner A is held still by local refinement, so the movement of DefA in the
+# input frame is the ligand RMSD. The PtkA value is printed as the check that
+# the frame really did stay put.
+FIRST_B = 1
+for i in range(1, start.total_residue() + 1):
+    if start.pdb_info().chain(i) == "B":
+        FIRST_B = i
+        break
+LAST_A = FIRST_B - 1
+LAST_B = start.total_residue()
+
+
+def moved_by(pose, first, last):
+    total = 0.0
+    count = 0
+    for i in range(first, last + 1):
+        a = pose.residue(i).xyz("CA")
+        b = start.residue(i).xyz("CA")
+        total = total + (a - b).length_squared()
+        count = count + 1
+    return (total / count) ** 0.5
+
+
 analyzer = InterfaceAnalyzerMover(1)
 analyzer.set_pack_separated(True)
 score = pyrosetta.create_score_function("ref2015")
@@ -55,9 +78,11 @@ for i in range(DECOYS):
     analyzer.apply(pose)
     name = "poses/" + TAG + "_" + str(i) + ".pdb"
     pose.dump_pdb(name)
+    moved = moved_by(pose, FIRST_B, LAST_B)
+    frame = moved_by(pose, 1, LAST_A)
     rows.append([name, score(pose), analyzer.get_interface_dG(),
-                 analyzer.get_interface_delta_sasa(), 0.0])
-    print(name, "done", flush=True)
+                 analyzer.get_interface_delta_sasa(), moved, frame])
+    print(name, "done, DefA moved", round(moved, 2), "PtkA moved", round(frame, 2), flush=True)
 
 with open("scores/" + TAG + ".tsv", "w") as out:
     for row in rows:
